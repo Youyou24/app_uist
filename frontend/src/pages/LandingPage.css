@@ -1,0 +1,289 @@
+/* Landing Page Styles */
+.landing-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  color: white;
+  padding: 16px 0;
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-block;
+  background: white;
+  color: #1e3a8a;
+  padding: 10px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: #f0f0f0;
+  transform: translateY(-1px);
+}
+
+.btn-large {
+  padding: 14px 32px;
+  font-size: 16px;
+}
+
+/* Hero Section */
+.hero-section {
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  color: white;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.hero-section h2 {
+  font-size: 42px;
+  margin: 0 0 16px 0;
+}
+
+.subtitle {
+  font-size: 20px;
+  opacity: 0.9;
+  margin: 0 0 32px 0;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-buttons {
+  margin-top: 32px;
+}
+
+/* About Section */
+.about {
+  padding: 60px 0;
+  background: #f8fafc;
+  text-align: center;
+}
+
+.about h3 {
+  font-size: 32px;
+  margin: 0 0 24px 0;
+  color: #1e293b;
+}
+
+.about-text {
+  font-size: 16px;
+  color: #475569;
+  max-width: 800px;
+  margin: 0 auto 40px auto;
+  line-height: 1.6;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 24px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.stat-item {
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.stat-item h4 {
+  font-size: 28px;
+  color: #3b82f6;
+  margin: 0 0 8px 0;
+}
+
+.stat-item p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Filieres Section */
+.filieres {
+  padding: 60px 0;
+  background: white;
+}
+
+.filieres h3 {
+  text-align: center;
+  font-size: 32px;
+  margin: 0 0 40px 0;
+  color: #1e293b;
+}
+
+.filieres-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.filiere-card {
+  background: #f8fafc;
+  padding: 24px;
+  border-radius: 8px;
+  text-align: center;
+  border-top: 4px solid #3b82f6;
+  transition: transform 0.3s ease;
+}
+
+.filiere-card:hover {
+  transform: translateY(-4px);
+}
+
+.filiere-card h4 {
+  margin: 0 0 12px 0;
+  color: #1e293b;
+  font-size: 18px;
+}
+
+.filiere-card p {
+  margin: 0 0 16px 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.diplome {
+  display: inline-block;
+  background: #3b82f6;
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* System Features */
+.system-features {
+  padding: 60px 0;
+  background: #f8fafc;
+}
+
+.system-features h3 {
+  text-align: center;
+  font-size: 32px;
+  margin: 0 0 16px 0;
+  color: #1e293b;
+}
+
+.section-intro {
+  text-align: center;
+  color: #64748b;
+  max-width: 700px;
+  margin: 0 auto 40px auto;
+  font-size: 16px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.feature-card {
+  background: white;
+  padding: 28px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.feature-card h4 {
+  margin: 0 0 12px 0;
+  color: #1e293b;
+  font-size: 18px;
+}
+
+.feature-card p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Contact Section */
+.contact {
+  padding: 60px 0;
+  background: white;
+}
+
+.contact h3 {
+  text-align: center;
+  font-size: 32px;
+  margin: 0 0 40px 0;
+  color: #1e293b;
+}
+
+.campus-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.campus-card {
+  background: #f8fafc;
+  padding: 24px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.campus-card h4 {
+  margin: 0 0 8px 0;
+  color: #1e293b;
+}
+
+.campus-card p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Footer */
+.footer {
+  background: #1e293b;
+  color: white;
+  padding: 24px 0;
+  margin-top: auto;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.footer .version {
+  margin-top: 8px;
+  font-size: 12px;
+  opacity: 0.6;
+}

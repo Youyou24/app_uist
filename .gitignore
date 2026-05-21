@@ -1,0 +1,76 @@
+# ─── Secrets & env ────────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.env
+
+# ─── Python / Django ──────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# Environnements virtuels
+venv/
+env/
+.venv/
+ENV/
+
+# Django spécifique
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+backend/logs/
+
+# Dumps & sauvegardes DB
+*.sql
+*.sqlite
+*.dump
+*_db_*.json
+*_db_*.sql
+
+# ─── Node / React / Vite ──────────────────────────────────────────────────────
+node_modules/
+dist/
+dist-ssr/
+build/
+.vite/
+*.local
+
+# Logs npm/yarn/pnpm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ─── IDE & OS ─────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Divers ──────────────────────────────────────────────────────────────────
+*.xlsx
+*.xls
+*.tmp
+*.bak
+.cache/
+coverage/
+*.tsbuildinfo

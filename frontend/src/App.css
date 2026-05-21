@@ -1,0 +1,198 @@
+/* Landing Page Styles */
+.landing-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  color: white;
+  padding: 16px 0;
+}
+
+.header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-block;
+  background: white;
+  color: #1e3a8a;
+  padding: 10px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: #f0f0f0;
+  transform: translateY(-1px);
+}
+
+.btn-large {
+  padding: 14px 32px;
+  font-size: 16px;
+}
+
+/* Hero Section */
+.hero-section {
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+  color: white;
+  padding: 60px 0;
+  text-align: center;
+}
+
+.hero-section h2 {
+  font-size: 36px;
+  margin: 0 0 16px 0;
+}
+
+.subtitle {
+  font-size: 18px;
+  opacity: 0.9;
+  margin: 0 0 32px 0;
+}
+
+.hero-buttons {
+  margin-top: 24px;
+}
+
+/* Test Accounts */
+.test-accounts {
+  padding: 60px 0;
+  background: #f8fafc;
+}
+
+.test-accounts h3 {
+  text-align: center;
+  font-size: 28px;
+  margin: 0 0 8px 0;
+  color: #1e293b;
+}
+
+.section-desc {
+  text-align: center;
+  color: #64748b;
+  margin: 0 0 32px 0;
+}
+
+.accounts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.account-card {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border-left: 4px solid #3b82f6;
+}
+
+.account-card h4 {
+  margin: 0 0 12px 0;
+  color: #1e293b;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.account-card p {
+  margin: 4px 0;
+  color: #475569;
+}
+
+.account-card .password {
+  font-family: monospace;
+  background: #f1f5f9;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+/* Role colors */
+.account-card.admin { border-left-color: #ef4444; }
+.account-card.dg { border-left-color: #8b5cf6; }
+.account-card.directeur { border-left-color: #3b82f6; }
+.account-card.scolarite { border-left-color: #10b981; }
+.account-card.compta { border-left-color: #f59e0b; }
+.account-card.ens { border-left-color: #06b6d4; }
+.account-card.parent { border-left-color: #ec4899; }
+.account-card.etudiant { border-left-color: #84cc16; }
+
+/* Features */
+.features {
+  padding: 60px 0;
+  background: white;
+}
+
+.features h3 {
+  text-align: center;
+  font-size: 28px;
+  margin: 0 0 32px 0;
+  color: #1e293b;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.feature-item {
+  padding: 24px;
+  background: #f8fafc;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.feature-item h4 {
+  margin: 0 0 8px 0;
+  color: #1e293b;
+}
+
+.feature-item p {
+  margin: 0;
+  color: #64748b;
+}
+
+/* Footer */
+.footer {
+  background: #1e293b;
+  color: white;
+  padding: 24px 0;
+  margin-top: auto;
+  text-align: center;
+}
+
+.footer p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.footer .version {
+  margin-top: 8px;
+  font-size: 12px;
+  opacity: 0.6;
+}

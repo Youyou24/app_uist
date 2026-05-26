@@ -15,7 +15,7 @@ from .serializers import (
     CampusSerializer, CampusListSerializer,
     AnneeAcademiqueSerializer, SalleSerializer
 )
-from apps.users.permissions import IsSuperAdmin, IsDG, IsDirecteur
+from apps.users.permissions import IsSuperAdmin, IsSuperAdminOrDG, IsDG, IsDirecteur
 
 
 class CampusViewSet(viewsets.ModelViewSet):
@@ -39,7 +39,7 @@ class CampusViewSet(viewsets.ModelViewSet):
     
     def get_permissions(self):
         if self.action in ['create', 'update', 'partial_update', 'destroy']:
-            return [IsSuperAdmin()]
+            return [IsSuperAdminOrDG()]
         return [IsAuthenticated()]
     
     def get_queryset(self):

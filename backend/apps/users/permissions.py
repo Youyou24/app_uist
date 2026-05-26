@@ -16,13 +16,19 @@ from rest_framework import permissions
 
 
 class BaseRolePermission(permissions.BasePermission):
-    """Classe de base pour permissions par rôle"""
-    
+    """Classe de base pour permissions par rôle.
+
+    SUPER_ADMIN bénéficie d'un bypass global (doc : "SUPER_ADMIN: Tout").
+    """
+
     allowed_roles = []
-    
+
     def has_permission(self, request, view):
         if not request.user or not request.user.is_authenticated:
             return False
+        # Bypass Super Admin : accès total à tous les endpoints protégés par rôle
+        if request.user.role == 'SUPER_ADMIN':
+            return True
         return request.user.role in self.allowed_roles
 
 
@@ -38,6 +44,11 @@ class IsSuperAdmin(BaseRolePermission):
 class IsDG(BaseRolePermission):
     """Directeur Général (multi-campus)"""
     allowed_roles = ['DG']
+
+
+class IsSuperAdminOrDG(BaseRolePermission):
+    """Super Admin ou Directeur Général (gestion campus, filières globales)"""
+    allowed_roles = ['SUPER_ADMIN', 'DG']
 
 
 class IsDirecteur(BaseRolePermission):

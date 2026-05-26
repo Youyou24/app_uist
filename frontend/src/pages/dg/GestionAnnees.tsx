@@ -8,7 +8,22 @@ export default function GestionAnnees() {
   const [page, setPage] = useState(1)
   const [showModal, setShowModal] = useState(false)
   const [editing, setEditing] = useState<any>(null)
-  const [formData, setFormData] = useState({ libelle: '', campus: '', est_active: false })
+  const [formData, setFormData] = useState({
+    libelle: '',
+    campus: '',
+    date_debut: '',
+    date_fin: '',
+    semestre_actuel: 1,
+    est_active: false,
+  })
+
+  const EMPTY = { libelle: '', campus: '', date_debut: '', date_fin: '', semestre_actuel: 1, est_active: false }
+
+  const formatErrors = (e: { response?: { data?: Record<string, unknown> } }, fallback: string) => {
+    const errors = e.response?.data ?? {}
+    const msgs = Object.entries(errors).map(([k, v]) => `${k} : ${Array.isArray(v) ? v.join(', ') : String(v)}`)
+    return msgs.join(' | ') || fallback
+  }
   const queryClient = useQueryClient()
 
   const { data: annees, isLoading } = useQuery({
@@ -26,10 +41,10 @@ export default function GestionAnnees() {
     onSuccess: () => {
       toast.success('Année académique créée avec succès')
       setShowModal(false)
-      setFormData({ libelle: '', campus: '', est_active: false })
+      setFormData(EMPTY)
       queryClient.invalidateQueries({ queryKey: ['annees-academiques'] })
     },
-    onError: () => toast.error('Erreur lors de la création')
+    onError: (e: any) => toast.error(formatErrors(e, 'Erreur lors de la création')),
   })
 
   const updateMutation = useMutation({
@@ -38,10 +53,10 @@ export default function GestionAnnees() {
       toast.success('Année académique mise à jour')
       setShowModal(false)
       setEditing(null)
-      setFormData({ libelle: '', campus: '', est_active: false })
+      setFormData(EMPTY)
       queryClient.invalidateQueries({ queryKey: ['annees-academiques'] })
     },
-    onError: () => toast.error('Erreur lors de la mise à jour')
+    onError: (e: any) => toast.error(formatErrors(e, 'Erreur lors de la mise à jour')),
   })
 
   const deleteMutation = useMutation({
@@ -50,7 +65,7 @@ export default function GestionAnnees() {
       toast.success('Année académique supprimée')
       queryClient.invalidateQueries({ queryKey: ['annees-academiques'] })
     },
-    onError: () => toast.error('Erreur lors de la suppression')
+    onError: (e: any) => toast.error(formatErrors(e, 'Erreur lors de la suppression')),
   })
 
   const handleSubmit = () => {
@@ -63,7 +78,14 @@ export default function GestionAnnees() {
 
   const handleEdit = (annee: any) => {
     setEditing(annee)
-    setFormData({ libelle: annee.libelle, campus: annee.campus, est_active: annee.est_active })
+    setFormData({
+      libelle: annee.libelle,
+      campus: annee.campus,
+      date_debut: annee.date_debut ?? '',
+      date_fin: annee.date_fin ?? '',
+      semestre_actuel: annee.semestre_actuel ?? 1,
+      est_active: annee.est_active,
+    })
     setShowModal(true)
   }
 
@@ -77,7 +99,7 @@ export default function GestionAnnees() {
         <button
           onClick={() => {
             setEditing(null)
-            setFormData({ libelle: '', campus: '', est_active: false })
+            setFormData(EMPTY)
             setShowModal(true)
           }}
           className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2"
@@ -156,8 +178,9 @@ export default function GestionAnnees() {
             </h3>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Libellé</label>
+                <label htmlFor="annee_libelle" className="block text-sm font-medium text-gray-700 mb-1">Libellé</label>
                 <input
+                  id="annee_libelle"
                   type="text"
                   value={formData.libelle}
                   onChange={(e) => setFormData({ ...formData, libelle: e.target.value })}
@@ -166,8 +189,9 @@ export default function GestionAnnees() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">Campus</label>
+                <label htmlFor="annee_campus" className="block text-sm font-medium text-gray-700 mb-1">Campus</label>
                 <select
+                  id="annee_campus"
                   value={formData.campus}
                   onChange={(e) => setFormData({ ...formData, campus: e.target.value })}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg"
@@ -178,14 +202,49 @@ export default function GestionAnnees() {
                   ))}
                 </select>
               </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="annee_date_debut" className="block text-sm font-medium text-gray-700 mb-1">Date début</label>
+                  <input
+                    id="annee_date_debut"
+                    type="date"
+                    value={formData.date_debut}
+                    onChange={(e) => setFormData({ ...formData, date_debut: e.target.value })}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="annee_date_fin" className="block text-sm font-medium text-gray-700 mb-1">Date fin</label>
+                  <input
+                    id="annee_date_fin"
+                    type="date"
+                    value={formData.date_fin}
+                    onChange={(e) => setFormData({ ...formData, date_fin: e.target.value })}
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg"
+                  />
+                </div>
+              </div>
+              <div>
+                <label htmlFor="annee_semestre" className="block text-sm font-medium text-gray-700 mb-1">Semestre actuel</label>
+                <select
+                  id="annee_semestre"
+                  value={formData.semestre_actuel}
+                  onChange={(e) => setFormData({ ...formData, semestre_actuel: Number(e.target.value) })}
+                  className="w-full px-4 py-2 border border-gray-300 rounded-lg"
+                >
+                  <option value={1}>Semestre 1</option>
+                  <option value={2}>Semestre 2</option>
+                </select>
+              </div>
               <div className="flex items-center gap-2">
                 <input
+                  id="annee_est_active"
                   type="checkbox"
                   checked={formData.est_active}
                   onChange={(e) => setFormData({ ...formData, est_active: e.target.checked })}
                   className="w-4 h-4"
                 />
-                <label className="text-sm text-gray-700">Activer cette année</label>
+                <label htmlFor="annee_est_active" className="text-sm text-gray-700">Activer cette année</label>
               </div>
             </div>
             <div className="flex gap-3 mt-6">
@@ -197,7 +256,7 @@ export default function GestionAnnees() {
               </button>
               <button
                 onClick={handleSubmit}
-                disabled={!formData.libelle || !formData.campus}
+                disabled={!formData.libelle || !formData.campus || !formData.date_debut || !formData.date_fin || createMutation.isPending || updateMutation.isPending}
                 className="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-300"
               >
                 {editing ? 'Mettre à jour' : 'Créer'}

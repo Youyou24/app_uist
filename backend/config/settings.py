@@ -110,7 +110,9 @@ if os.getenv('USE_SQLITE', '0') == '1':
 else:
     DATABASES = {
         'default': {
-            'ENGINE': 'django.db.backends.mysql',
+            # Backend MariaDB 10.4-compatible (XAMPP < 8.2.12).
+            # Pour MariaDB >= 10.5 / MySQL >= 8.0, repasser à 'django.db.backends.mysql'.
+            'ENGINE': 'config.db_backends.mariadb104',
             'NAME': os.getenv('DB_NAME', 'uist2its'),
             'USER': os.getenv('DB_USER', 'root'),
             'PASSWORD': os.getenv('DB_PASSWORD', ''),

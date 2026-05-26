@@ -264,29 +264,29 @@ export default function FilieresPage() {
 
             <p className="text-sm text-gray-700 font-medium mb-3">{f.nom}</p>
 
-            <div className="flex items-center justify-between pt-2 border-t border-gray-100">
-              <p className="text-xs text-gray-500">
+            <div className="pt-3 border-t border-gray-100">
+              <p className="text-xs text-gray-500 mb-2">
                 {(f as Filiere & { nb_etudiants?: number }).nb_etudiants ?? 0} étudiant(s)
               </p>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <button type="button" onClick={() => setEditFiliere(f)}
                   title="Modifier"
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-blue-600 transition-colors">
-                  <Pencil size={12} /> Modifier
+                  className="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-blue-600 transition-colors">
+                  <Pencil size={14} /> Modifier
                 </button>
                 <button type="button"
                   onClick={() => toggleActiveMutation.mutate({ id: f.id, est_active: !f.est_active })}
                   disabled={toggleActiveMutation.isPending}
                   title={f.est_active ? 'Désactiver la filière' : 'Activer la filière'}
-                  className={`flex items-center gap-1 text-xs transition-colors disabled:opacity-50 ${
-                    f.est_active ? 'text-gray-400 hover:text-orange-600' : 'text-gray-400 hover:text-green-600'
+                  className={`inline-flex items-center gap-1 text-xs transition-colors disabled:opacity-50 ${
+                    f.est_active ? 'text-gray-500 hover:text-orange-600' : 'text-gray-500 hover:text-green-600'
                   }`}>
-                  <Power size={12} /> {f.est_active ? 'Désactiver' : 'Activer'}
+                  <Power size={14} /> {f.est_active ? 'Désactiver' : 'Activer'}
                 </button>
                 <button type="button" onClick={() => setDeleteFiliere(f)}
                   title="Supprimer la filière"
-                  className="flex items-center gap-1 text-xs text-gray-400 hover:text-red-600 transition-colors">
-                  <Trash2 size={12} /> Supprimer
+                  className="inline-flex items-center gap-1 text-xs text-gray-500 hover:text-red-600 transition-colors">
+                  <Trash2 size={14} /> Supprimer
                 </button>
               </div>
             </div>

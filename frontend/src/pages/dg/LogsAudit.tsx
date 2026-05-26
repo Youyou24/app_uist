@@ -79,7 +79,7 @@ export default function LogsAudit() {
               {logs?.results?.map((log: any) => (
                 <tr key={log.id} className="hover:bg-gray-50">
                   <td className="px-4 py-3 text-sm text-gray-600">
-                    {new Date(log.date_creation).toLocaleString('fr-FR')}
+                    {new Date(log.timestamp).toLocaleString('fr-FR')}
                   </td>
                   <td className="px-4 py-3">
                     <div className="font-medium text-gray-900">{log.utilisateur_nom || '-'}</div>
@@ -87,15 +87,22 @@ export default function LogsAudit() {
                   </td>
                   <td className="px-4 py-3">
                     <span className="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-800">
-                      {log.action}
+                      {log.action_display || log.action}
                     </span>
                   </td>
                   <td className="px-4 py-3 text-gray-700 text-sm max-w-md truncate">
                     {log.description}
                   </td>
-                  <td className="px-4 py-3 text-gray-500 text-sm">{log.adresse_ip || '-'}</td>
+                  <td className="px-4 py-3 text-gray-500 text-sm">{log.ip_address || '-'}</td>
                 </tr>
               ))}
+              {(!logs?.results || logs.results.length === 0) && !isLoading && (
+                <tr>
+                  <td colSpan={5} className="px-4 py-12 text-center text-gray-400 text-sm">
+                    Aucun log d'audit. Les actions futures (création, modification, suppression, connexion) seront tracées ici.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         )}

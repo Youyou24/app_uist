@@ -9,6 +9,7 @@ import { useQuery } from '@tanstack/react-query'
 import api from '@/lib/axios'
 import { BarChart3, Users, TrendingUp, AlertTriangle, Building2, Download } from 'lucide-react'
 import { ProgressBar } from '@/components/ui/ProgressBar'
+import toast from 'react-hot-toast'
 
 interface StatsCampus {
   campus_id: string
@@ -118,8 +119,64 @@ export default function RapportsDG() {
     setIsExporting(true)
     try {
       if (format === 'pdf') {
-        const { exportElementToPDF } = await import('@/lib/exportUtils')
-        await exportElementToPDF('rapport-dg-content', 'Rapport_DG')
+        const { exportRapportPDF } = await import('@/lib/exportUtils')
+        const sections: import('@/lib/exportUtils').ReportSection[] = [
+          {
+            type: 'kpis',
+            items: [
+              { label: 'Étudiants actifs', value: totalEtudiants },
+              { label: 'Campus actifs', value: (campus ?? []).length },
+              { label: 'Taux de réussite', value: `${tauxReussite}%` },
+              { label: 'En difficulté', value: enDifficulte },
+            ],
+          },
+          {
+            type: 'table',
+            title: 'Décisions annuelles',
+            columns: ['Décision', 'Effectif'],
+            rows: [
+              ['Passage définitif (S1≥30 ET S2≥30)', nbPassageDefinitif],
+              ['Passage avec dettes (≥80% crédits)', nbPassageDettes],
+              ['Redoublement (<80% crédits)', nbRedoublement],
+              ['En cours (non délibérés)', nbEnCours],
+            ],
+          },
+          {
+            type: 'table',
+            title: 'Filières actives',
+            columns: ['Code', 'Filière', 'Grade', 'Étudiants'],
+            rows: (filieres ?? []).map(f => [f.code, f.nom, f.grade, f.nb_etudiants ?? 0]),
+          },
+          {
+            type: 'table',
+            title: 'Maquettes institutionnelles',
+            columns: ['Statut', 'Effectif'],
+            rows: [
+              ['Brouillons', maquettesBrouillon],
+              ['Publiées', maquettesPubliees],
+              ['Total', maquettesData.length],
+            ],
+          },
+        ]
+        if ((vueGlobale?.campus?.length ?? 0) > 0) {
+          sections.push({
+            type: 'table',
+            title: `Vue globale par campus (activité ${vueGlobale?.fenetre_jours ?? 30} j)`,
+            columns: ['Campus', 'Étudiants', 'Enseignants', 'Directeurs', 'Personnel', 'Filières', 'Documents', 'Nouveaux 30j'],
+            rows: (vueGlobale?.campus ?? []).map(c => [
+              `${c.code} — ${c.nom}`,
+              c.nb_etudiants,
+              c.nb_enseignants,
+              c.nb_directeurs,
+              c.nb_personnel,
+              c.nb_filieres,
+              c.nb_documents,
+              c.nouveaux_30j,
+            ]),
+          })
+        }
+        exportRapportPDF(sections, 'Rapport DG — Vue consolidée', 'Rapport_DG')
+        toast.success('PDF généré')
       } else {
         // Export CSV des filières
         const dataToExport = (filieres ?? []) as any[]
@@ -131,9 +188,11 @@ export default function RapportsDG() {
         ]
         const { exportToCSV } = await import('@/lib/exportUtils')
         exportToCSV(dataToExport, columns, 'Rapport_DG_Filieres')
+        toast.success('CSV généré')
       }
-    } catch {
-      console.error('Export error')
+    } catch (err) {
+      console.error('Export error', err)
+      toast.error(`Export échoué : ${err instanceof Error ? err.message : 'erreur inconnue'}`)
     } finally {
       setIsExporting(false)
     }
@@ -148,6 +207,7 @@ export default function RapportsDG() {
         </div>
         <div className="flex bg-gray-100 p-1 rounded-lg">
           <button
+            type="button"
             onClick={() => handleExport('csv')}
             disabled={isExporting}
             className="px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-white hover:shadow-sm rounded-md transition-all flex items-center gap-1.5 disabled:opacity-50"
@@ -155,6 +215,7 @@ export default function RapportsDG() {
             <Download size={13} /> CSV Filières
           </button>
           <button
+            type="button"
             onClick={() => handleExport('pdf')}
             disabled={isExporting}
             className="px-3 py-1.5 text-xs font-medium text-gray-700 hover:bg-white hover:shadow-sm rounded-md transition-all flex items-center gap-1.5 disabled:opacity-50"
